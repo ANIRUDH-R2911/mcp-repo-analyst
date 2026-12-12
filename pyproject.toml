@@ -1,0 +1,16 @@
+[project]
+name = "mcp-repo-analyst"
+version = "0.1.0"
+description = "MCP Server and Tool-Use Benchmark for Python Codebase Analysis"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "google-genai>=1.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]

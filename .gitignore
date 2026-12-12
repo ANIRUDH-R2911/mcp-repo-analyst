@@ -1,0 +1,28 @@
+# Secrets & local machine paths (NEVER commit this)
+.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Generated SQLite index & benchmark outputs
+*.db
+*.sqlite
+*.sqlite3
+evals/results_*.json
+
+# IDE & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

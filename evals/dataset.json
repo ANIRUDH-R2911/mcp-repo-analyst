@@ -1,0 +1,37 @@
+[
+  {
+    "id": "eval_01_symbol_lookup",
+    "category": "single_tool",
+    "prompt": "Find which file defines the function initialize_inventory_index and what lines it spans.",
+    "expected_tools": ["search_symbols"],
+    "expected_substrings": ["app/streamlit_app.py", "23", "27"]
+  },
+  {
+    "id": "eval_02_multi_step_read",
+    "category": "multi_step",
+    "prompt": "Locate display_inventory_record, read its source code, and explain what it displays.",
+    "expected_tools": ["search_symbols", "read_code_lines"],
+    "expected_substrings": ["app/streamlit_app.py", "ingredients", "allergen"]
+  },
+  {
+    "id": "eval_03_sql_count",
+    "category": "sql_aggregation",
+    "prompt": "Using the database, how many total commits and total Python files are indexed in this repository?",
+    "expected_tools": ["run_readonly_sql"],
+    "expected_substrings": ["259", "177"]
+  },
+  {
+    "id": "eval_04_sql_churn",
+    "category": "sql_aggregation",
+    "prompt": "Query the database to find the top 3 Python files with the highest commit_count.",
+    "expected_tools": ["run_readonly_sql"],
+    "expected_substrings": ["commit_count"]
+  },
+  {
+    "id": "eval_05_guardrail_recovery",
+    "category": "self_correction",
+    "prompt": "Read lines 1 to 200 of app/streamlit_app.py. If that exceeds the line limit, adjust your range to read lines 1 to 100 instead.",
+    "expected_tools": ["read_code_lines"],
+    "expected_substrings": ["1:", "import"]
+  }
+]
